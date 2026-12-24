@@ -106,11 +106,12 @@ try {
     Assert-That (-not $app.HasExited) "app is still running (exit code $(if ($app.HasExited) { $app.ExitCode }))"
     Assert-That ($null -ne $page -and $page.StatusCode -eq 200) "app answers on its local port ($base) within 90s"
     Assert-That ($page.Content -match '<div id="root"') "embedded frontend is served"
-    Assert-That ((Invoke-Local '/api/state').StatusCode -eq 401) "local API refuses a call without the secret"
-    $state = Invoke-Local '/api/state' -WithSecret
-    Assert-That ($state.StatusCode -eq 200) "local API answers /api/state (got $($state.StatusCode))"
-    $guard = Invoke-Local '/api/guard' -WithSecret
-    Assert-That ($guard.StatusCode -eq 200) "local API answers /api/guard (got $($guard.StatusCode))"
+    Assert-That ((Invoke-Local '/api/bot/status').StatusCode -eq 401) "local API refuses a call without the secret"
+    # The SPA fallback answers any unknown path with index.html and a 200, so only a JSON body proves an endpoint ran.
+    foreach ($path in '/api/bot/status', '/api/settings') {
+        $reply = Invoke-Local $path -WithSecret
+        Assert-That ($reply.StatusCode -eq 200 -and $reply.Headers['Content-Type'] -like 'application/json*') "local API answers $path with JSON (got $($reply.StatusCode) $($reply.Headers['Content-Type']))"
+    }
     Assert-That (Test-Path (Join-Path $dataDir 'logs\skinauto-*.log')) "app writes its log"
     # The mutex waits 10 s, then the loser exits by itself rather than opening a second window on the same database.
     $second = [Diagnostics.Process]::Start($start)
