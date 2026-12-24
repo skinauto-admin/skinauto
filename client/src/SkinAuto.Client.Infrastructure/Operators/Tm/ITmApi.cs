@@ -475,7 +475,7 @@ internal sealed class OffersResponse
 
     public IEnumerable<OfferItem> Offers() =>
         Data.ValueKind == JsonValueKind.Object
-            ? Data.EnumerateObject().SelectMany(p => p.Value.Deserialize<List<OfferItem>>(JsonSerializerOptions.Web) ?? [])
+            ? Data.EnumerateObject().SelectMany(p => p.Value.Deserialize<List<OfferItem>>(TmJson.Options) ?? [])
             : [];
 }
 

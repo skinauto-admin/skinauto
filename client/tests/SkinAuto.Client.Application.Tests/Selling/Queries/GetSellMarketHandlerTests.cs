@@ -47,6 +47,25 @@ public class GetSellMarketHandlerTests
         return new GetSellMarketHandler(store.Object, TestOperator.Registry(venue.Object), positions, TestOperator.Presenter(venue.Object), NullLogger<GetSellMarketHandler>.Instance);
     }
 
+    // market.csgo.com's bulk catalog is a static file that 503s on its own; the book, listings and inventory still answer, so
+    // the row keeps its copies and live price instead of blanking to "Synchronising".
+    [Test]
+    public async Task CatalogFailure_KeepsTheRowFromTheLiveReads()
+    {
+        var item = Item();
+        var venue = Venue([Copy(1)]);
+        venue.Setup(m => m.GetQuotesAsync(It.IsAny<IReadOnlyCollection<ItemRef>>(), It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new HttpRequestException("503"));
+
+        var result = await Handler(item, venue, new SellQueuePositions()).HandleAsync();
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(result[item.Id].Owned, Is.EqualTo(1));
+            Assert.That(result[item.Id].LowestAsk, Is.EqualTo(11m));
+        }
+    }
+
     // The lowest ask is read live off the book, not the bulk prices catalog which lagged minutes behind. Here the book's
     // cheapest ask (9) differs from the catalog quote (11) so the source is unambiguous.
     [Test]

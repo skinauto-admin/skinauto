@@ -33,11 +33,21 @@ public sealed class GetSellMarketHandler(
 
             IReadOnlyCollection<ItemRef> refs = [.. group.Select(i => i.ToRef())];
             IReadOnlyDictionary<string, Quote> quotes;
+            try
+            {
+                quotes = await quoting.GetQuotesAsync(refs, cancellationToken);
+            }
+            catch (Exception e) when (e is not OperationCanceledException)
+            {
+                // The catalog is only the fallback for a book that cannot be read; losing it must not blank every row.
+                logger.SellCatalogReadFailed(group.Key, e);
+                quotes = new Dictionary<string, Quote>();
+            }
+
             IReadOnlyList<SaleListing> listings;
             IReadOnlyList<InventoryItem> inventory;
             try
             {
-                quotes = await quoting.GetQuotesAsync(refs, cancellationToken);
                 listings = await selling.GetListingsAsync(refs, cancellationToken);
                 inventory = await stock.GetInventoryAsync(refs, cancellationToken);
             }

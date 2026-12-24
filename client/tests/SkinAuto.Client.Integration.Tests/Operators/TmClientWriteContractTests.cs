@@ -48,7 +48,7 @@ public class TmClientWriteContractTests : IntegrationTest
     public async Task BuyById_SendsAliasedId_WithUnitPrice_AndMapsResult()
     {
         using var scope = await ReadyScopeAsync();
-        Stub("/api/v2/buy", """{"success":true,"id":"order-7","error":null}""");
+        Stub("/api/v2/buy", """{"success":true,"id":"11868676087","error":null}""");
 
         var result = await Market(scope).BuyByIdAsync(Game.Cs2, "listing-55", 20m, "cid-1");
 
@@ -57,7 +57,24 @@ public class TmClientWriteContractTests : IntegrationTest
         Assert.That(query["price"][0], Is.EqualTo("20000"));
         Assert.That(query["custom_id"][0], Is.EqualTo("cid-1"));
         Assert.That(result.Success, Is.True);
-        Assert.That(result.Id, Is.EqualTo("order-7"));
+        Assert.That(result.Id, Is.EqualTo("11868676087"));
+    }
+
+    // The live answer of 2026-12-24: id is a number now, not a string. Refusing it turned a purchase that went through into
+    // an unconfirmed one.
+    [Test]
+    public async Task Buy_ReadsTheIdWhenTheMarketSendsItAsANumber()
+    {
+        using var scope = await ReadyScopeAsync();
+        Stub("/api/v2/buy", """{"success":true,"id":12621818443,"price":"11"}""");
+
+        var result = await Market(scope).BuyAsync(Game.Cs2, "P250 | Sand Dune (Field-Tested)", maxPrice: 0.011m, customId: "cid-2");
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(result.Success, Is.True);
+            Assert.That(result.Id, Is.EqualTo("12621818443"));
+        }
     }
 
     [Test]
@@ -86,6 +103,24 @@ public class TmClientWriteContractTests : IntegrationTest
         {
             Assert.That(info!.TradeOfferId, Is.EqualTo("9403848240"));
             Assert.That(info.AssetId, Is.EqualTo(48563057356L));
+            Assert.That(info.AwaitsAcceptance, Is.True);
+        }
+    }
+
+    // Live shape of 2026-12-24: stage and the ids turned into numbers. Refusing them left a paid purchase unreceived until
+    // the market cancelled it.
+    [Test]
+    public async Task GetBuyInfo_ReadsTheFieldsWhenTheMarketSendsNumbers()
+    {
+        using var scope = await ReadyScopeAsync();
+        Stub("/api/v2/get-buy-info-by-custom-id", """{"success":true,"data":{"item_id":12621819345,"stage":1,"paid":0.011,"trade_id":9564576843,"bot_id":1895372995,"receive_until":1798120833,"assetid":53676209669}}""");
+
+        var info = await Market(scope).GetBuyInfoAsync(Game.Cs2, "cid-1");
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(info!.TradeOfferId, Is.EqualTo("9564576843"));
+            Assert.That(info.AssetId, Is.EqualTo(53676209669L));
             Assert.That(info.AwaitsAcceptance, Is.True);
         }
     }

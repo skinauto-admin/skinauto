@@ -7,7 +7,7 @@ namespace SkinAuto.Client.Infrastructure.Operators.Tm;
 internal sealed class TmApiFactory(IHttpClientFactory httpClientFactory)
 {
     private static readonly RefitSettings Settings =
-        new(new SystemTextJsonContentSerializer(new JsonSerializerOptions(JsonSerializerDefaults.Web)));
+        new(new SystemTextJsonContentSerializer(TmJson.Options));
 
     public static string ClientName(Game game) => $"market-{game}";
 

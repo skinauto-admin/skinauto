@@ -381,7 +381,7 @@ public class TmOperatorTests : IntegrationTest
     public async Task BuyAsync_RoutesToTheItemsGame_AndForwardsTheCallersReference()
     {
         using var scope = await ReadyScopeAsync();
-        Stub("/api/v2/buy", """{"success":true,"id":"order-1"}""");
+        Stub("/api/v2/buy", """{"success":true,"id":"11868676085"}""");
 
         var result = await ((IOperatorBuying)Operator(scope)).BuyAsync(new ItemRef("AK-47", operatorRef: nameof(Game.Cs2)), 20m, "ref-7");
 

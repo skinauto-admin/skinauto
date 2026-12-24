@@ -108,7 +108,7 @@ public class ProfileParallelTradingTests : IntegrationTest
             .RespondWith(Response.Create()
                 .WithStatusCode(200)
                 .WithHeader("Content-Type", "application/json")
-                .WithBody(JsonSerializer.Serialize(new { success = true, id = "order-1" })));
+                .WithBody(JsonSerializer.Serialize(new { success = true, id = "11868676085" })));
 
     private async Task ReadyToBuyAsync(Guid profileId)
     {

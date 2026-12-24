@@ -139,7 +139,7 @@ public sealed class OperatorScannerTests : IntegrationTest
 
     private void StubBuy() =>
         Host.Wire.Given(Buy).RespondWith(Response.Create().WithStatusCode(200).WithHeader("Content-Type", "application/json")
-            .WithBody("""{"success":true,"id":"order-1"}"""));
+            .WithBody("""{"success":true,"id":"11868676085"}"""));
 
     private async Task ScanAsync()
     {

@@ -44,7 +44,7 @@ public class BuyCoordinatorTests : IntegrationTest
         var response = Response.Create()
             .WithStatusCode(200)
             .WithHeader("Content-Type", "application/json")
-            .WithBody(JsonSerializer.Serialize(new { success, id = success ? "order-1" : (string?)null, error = success ? null : "no offers" }));
+            .WithBody(JsonSerializer.Serialize(new { success, id = success ? "11868676085" : (string?)null, error = success ? null : "no offers" }));
         Host.Wire.Given(BuyRequest).RespondWith(delay is { } wait ? response.WithDelay(wait) : response);
     }
 

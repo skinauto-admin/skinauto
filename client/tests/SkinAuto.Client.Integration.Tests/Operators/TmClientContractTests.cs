@@ -30,7 +30,7 @@ public class TmClientContractTests : IntegrationTest
     public async Task Buy_SendsAliasedQuery_WithUnitPrice()
     {
         using var scope = await ReadyScopeAsync();
-        Stub("/api/v2/buy", """{"success":true,"id":"order-1"}""");
+        Stub("/api/v2/buy", """{"success":true,"id":"11868676085"}""");
 
         await Market(scope).BuyAsync(Game.Cs2, "AK-47 | Redline (Field-Tested)", maxPrice: 20m, customId: "cid-9");
 
