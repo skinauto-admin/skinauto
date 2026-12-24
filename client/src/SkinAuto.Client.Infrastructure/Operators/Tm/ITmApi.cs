@@ -399,6 +399,9 @@ internal sealed class HistoryEntry
 
     public string? Paid { get; set; }
 
+    [JsonPropertyName("custom_id")]
+    public string? CustomId { get; set; }
+
     [JsonPropertyName("assetid")]
     public string? AssetId { get; set; }
 }

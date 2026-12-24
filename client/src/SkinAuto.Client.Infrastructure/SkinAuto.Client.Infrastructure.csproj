@@ -25,6 +25,8 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="SkinAuto.Client.Integration.Tests" />
+    <!-- The live contract checks call the venue clients the app composes, not a copy of them. -->
+    <InternalsVisibleTo Include="SkinAuto.Client.Smoke.Tests" />
     <!-- Moq proxies internal adapter interfaces (ITmClient, INameIdCacheStore) in those tests. -->
     <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
   </ItemGroup>

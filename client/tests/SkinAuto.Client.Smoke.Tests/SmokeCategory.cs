@@ -13,4 +13,8 @@ public static class SmokeCategory
     // and no confirmation, as often as you like. A stage here must never call SmokeSpend.Allow - if it needs the money
     // gate, it belongs under Name instead.
     public const string FreeName = "SmokeFree";
+
+    // The read-only venue contract checks, also under FreeName: they call every read the client makes and fail when a reply
+    // stops fitting our DTOs - drift the WireMock stubs cannot see, because they only ever replay the shape we expected.
+    public const string ContractName = "Contract";
 }

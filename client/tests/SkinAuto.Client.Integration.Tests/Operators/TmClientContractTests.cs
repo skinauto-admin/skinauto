@@ -126,6 +126,26 @@ public class TmClientContractTests : IntegrationTest
         Assert.That(q["extended"][0], Is.EqualTo("1"));
     }
 
+    // The live answers of 2026-12-24, trimmed: trades now sends trade_id and bot_id as numbers while history keeps strings.
+    // Both are read through the same delivery path, so one reply of each shape proves the ids survive the switch.
+    [Test]
+    public async Task FillDelivery_ReadsTheTradeWhenTheMarketSendsNumbers()
+    {
+        using var scope = await ReadyScopeAsync();
+        Stub("/api/v2/history", """{"success":true,"data":[{"item_id":"12634104574","market_hash_name":"P250 | Sand Dune (Field-Tested)","class":"241581542","instance":"302028390","time":"1798122149","settlement":"1798729200","event":"buy","app":730,"stage":"1","for":null,"custom_id":"608081ad2a4649c98fcac6da1afd955a","source":"STEAM","paid":"11","currency":"USD","assetid":"53711584702"}]}""");
+        Stub("/api/v2/trades", """{"success":true,"trades":[{"dir":"out","trade_id":9564617786,"bot_id":1894919460,"timestamp":1798122152,"secret":"28W0","nik":"Leopard","list_item_id":{"12634104574":{"id":"12634104574","assetid":"53711584702","classid":"241581542","instanceid":"302028390"}}}]}""");
+
+        var info = await Market(scope).GetFillDeliveryAsync(Game.Cs2, 12634104574L);
+        var trades = await Market(scope).GetExpectedTradesAsync(Game.Cs2);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(info?.TradeOfferId, Is.EqualTo("9564617786"));
+            Assert.That(info?.AssetId, Is.EqualTo(53711584702L));
+            Assert.That(trades.Single().BotId, Is.EqualTo("1894919460"));
+        }
+    }
+
     // The live idle reply, verbatim: having nothing to do is reported as an error-shaped object rather than an empty
     // list, and that is the response the bare-array declaration threw on.
     [Test]
