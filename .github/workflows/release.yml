@@ -72,6 +72,17 @@ jobs:
           vpk upload github --repoUrl "${{ github.server_url }}/${{ github.repository }}" --token "${{ secrets.GITHUB_TOKEN }}"
           --channel win -o client/artifacts/releases --publish --tag "$GITHUB_REF_NAME" --releaseName "SkinAuto $VERSION"
 
+      # Only Setup.exe and the update feed (releases.win.json + the nupkg packages) are used. The portable zip doubles the
+      # release size, and RELEASES is the legacy Squirrel feed no installed copy reads.
+      - name: Drop unused assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for asset in SkinAuto-win-Portable.zip RELEASES; do
+            gh release delete-asset "$GITHUB_REF_NAME" "$asset" --repo "$GITHUB_REPOSITORY" --yes
+          done
+
       # Installed copies update from the published feed, so this runs against the real release, not the local build.
       - name: Update from the previous release
         if: env.PREVIOUS != ''

@@ -1,0 +1,34 @@
+name: update-smoke
+
+# Manual: installs a published release and updates it to a newer published one through the real feed - see
+# client/update-smoke.ps1. release.yml runs the same check after every release; this re-runs it without releasing.
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: Version to install, e.g. 1.0.0
+        required: true
+      to:
+        description: Version it should update to, e.g. 1.0.1
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Update from ${{ inputs.from }} to ${{ inputs.to }}
+        shell: pwsh
+        run: ./client/update-smoke.ps1 -FromVersion '${{ inputs.from }}' -ToVersion '${{ inputs.to }}' -Repo $env:GITHUB_REPOSITORY -LogDir "$env:RUNNER_TEMP/update-smoke"
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: update-smoke
+          path: ${{ runner.temp }}/update-smoke
+          if-no-files-found: ignore

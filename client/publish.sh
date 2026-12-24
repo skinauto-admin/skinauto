@@ -87,4 +87,4 @@ if [[ -n "$SPLASH" ]]; then
 fi
 vpk "${PACK_ARGS[@]}"
 
-echo "Done. Release assets in $RELEASE_DIR (installer/portable, *-full.nupkg, releases.$PLATFORM.json)."
+echo "Done. Release assets in $RELEASE_DIR (installer, *-full/delta.nupkg, releases.$PLATFORM.json; release.yml drops the portable zip and RELEASES)."
