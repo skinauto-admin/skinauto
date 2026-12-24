@@ -63,7 +63,19 @@ internal sealed class SteamSnipes(
             return new BuyResult(false, null, $"'{item.MarketHashName}' is a commodity and has no listing to buy.");
         }
 
-        if (await market.GetCheapestListingAsync(facts, cancellationToken) is not { } listing)
+        SteamListing? cheapest;
+        try
+        {
+            cheapest = await market.GetCheapestListingAsync(facts, cancellationToken);
+        }
+        catch (SteamQueryRefusedException e)
+        {
+            // Returned, not thrown: a throw here counts as a purchase in flight, and Steam settles those as delivered.
+            logger.ListingsRefused(item.MarketHashName, e.Result);
+            return new BuyResult(false, null, "Steam is busy and would not list sellers; it will be tried again.");
+        }
+
+        if (cheapest is not { } listing)
         {
             // Gone between the price check and here. Expected when polling, so it is a failed snipe and not a fault.
             logger.NothingListed(item.MarketHashName);

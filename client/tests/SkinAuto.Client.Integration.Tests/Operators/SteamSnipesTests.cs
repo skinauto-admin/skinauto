@@ -287,6 +287,29 @@ public class SteamSnipesTests : IntegrationTest
     }
 
     // Expected when polling, not an incident: something else took it while we were deciding.
+    // Live shape of 2026-12-24 once Steam throttles: eResult 10 and no rows. Read as "nobody selling" it hid every throttled
+    // snipe; thrown, the coordinator would count it as a purchase in flight that Steam then reports delivered.
+    [Test]
+    public async Task Buy_WhenSteamRefusesTheListingsRead_FailsWithoutThrowingOrBuying()
+    {
+        var buying = await ReadyAsync();
+        StubDescription();
+        StubBuy();
+        Host.Wire
+            .Given(Request.Create().WithPath("/market/actions").WithParam("q", "QueryListingsForItem").UsingGet())
+            .RespondWith(Response.Create().WithStatusCode(200).WithHeader("Content-Type", "application/json")
+                .WithBody("""{"data":{"eResult":10,"listings":[]}}"""));
+
+        var result = await buying.BuyAsync(Item, 3.00m, "ref-1");
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(result.Success, Is.False);
+            Assert.That(result.Error, Does.Contain("busy"));
+            Assert.That(Host.Wire.FindLogEntries(Request.Create().WithPath($"/market/buylisting/{ListingId}").UsingPost()), Is.Empty);
+        }
+    }
+
     [Test]
     public async Task Buy_WhenNothingIsListedAnyMore_FailsWithoutThrowing()
     {

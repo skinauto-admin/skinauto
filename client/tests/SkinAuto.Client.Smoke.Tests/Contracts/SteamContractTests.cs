@@ -71,20 +71,15 @@ public class SteamContractTests
         }
     }
 
-    // Steam answers a busy listings query with eResult 10 and no rows, which the client reads as nobody selling - measured
-    // 2026-12-24 after a few runs in a row. Asked again before it counts as a broken read.
+    // Steam refuses a throttled listings query with eResult 10 - measured 2026-12-24 after a few runs in a row. That is
+    // load, not a broken contract, so it is asked again before it counts.
     [Test]
     public async Task QueryDescriptionAndListingsForItem()
     {
         var market = Market();
 
         var facts = await market.GetItemFactsAsync(Cs2, Item);
-        var cheapest = await market.GetCheapestListingAsync(facts);
-        for (var attempt = 0; cheapest is null && attempt < 2; attempt++)
-        {
-            await Task.Delay(TimeSpan.FromSeconds(20));
-            cheapest = await market.GetCheapestListingAsync(facts);
-        }
+        var cheapest = await CheapestAsync(attemptsLeft: 2);
 
         using (Assert.EnterMultipleScope())
         {
@@ -92,6 +87,19 @@ public class SteamContractTests
             Assert.That(facts.IconUrl, Is.Not.Empty);
             Assert.That(cheapest?.Id, Is.Not.Empty);
             Assert.That(cheapest?.Net, Is.GreaterThan(0));
+        }
+
+        async Task<SteamListing?> CheapestAsync(int attemptsLeft)
+        {
+            try
+            {
+                return await market.GetCheapestListingAsync(facts);
+            }
+            catch (SteamQueryRefusedException) when (attemptsLeft > 0)
+            {
+                await Task.Delay(TimeSpan.FromSeconds(20));
+                return await CheapestAsync(attemptsLeft - 1);
+            }
         }
     }
 

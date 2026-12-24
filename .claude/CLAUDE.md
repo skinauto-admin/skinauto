@@ -41,7 +41,7 @@ Separate dry-run toggle: `#if DEBUG` (`ToggleableBuyPolicy`) in all Debug builds
 
 ## Releases
 
-Push a `vX.Y.Z` tag: `.github/workflows/release.yml` builds `client/publish.sh` on Windows, installer-smoke-tests it and publishes a GitHub Release with `vpk upload github`. The app self-updates from that feed (`Updates:GitHubRepo`). Never change the pack id `SkinAuto`: it is the update identity, and a new one orphans every installed copy.
+Push a `vX.Y.Z` tag: `.github/workflows/release.yml` builds `client/publish.sh` on Windows, installer-smoke-tests it, publishes a GitHub Release with `vpk upload github`, then `client/update-smoke.ps1` installs the previous release and updates it to the new one through the published feed. The app self-updates from that feed (`Updates:GitHubRepo`). Never change the pack id `SkinAuto`: it is the update identity, and a new one orphans every installed copy.
 
 ## Live smoke tests
 

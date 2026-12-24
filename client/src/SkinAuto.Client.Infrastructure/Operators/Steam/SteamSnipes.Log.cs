@@ -41,4 +41,10 @@ internal static partial class SteamSnipesLog
         Level = LogLevel.Debug,
         Message = "Confirmed the Steam purchase of {MarketHashName} with confirmation {ConfirmationId}")]
     public static partial void PurchaseConfirmed(this ILogger logger, string marketHashName, string confirmationId);
+
+    [LoggerMessage(
+        EventId = 5707,
+        Level = LogLevel.Warning,
+        Message = "Steam refused the listings read for {MarketHashName} (eResult {Result}); the snipe is skipped this round")]
+    public static partial void ListingsRefused(this ILogger logger, string marketHashName, int result);
 }

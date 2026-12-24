@@ -156,6 +156,10 @@ internal sealed class SteamMarketClient(
 
         var response = await _api.GetListingsAsync(
             credential.Cookie, "QueryListingsForItem", JsonSerializer.Serialize(new object[] { args }), cancellationToken);
+        if (response.Data?.Result is { } result and not 1)
+        {
+            throw new SteamQueryRefusedException("QueryListingsForItem", result);
+        }
 
         var names = (response.Data?.Listings ?? [])
             .Select(row => row.Description?.MarketHashName)
@@ -518,6 +522,10 @@ internal sealed class SteamMarketClient(
 
         var response = await _api.GetListingsAsync(
             credential.Cookie, "QueryListingsForItem", JsonSerializer.Serialize(new object[] { args }), cancellationToken);
+        if (response.Data?.Result is { } result and not 1)
+        {
+            throw new SteamQueryRefusedException("QueryListingsForItem", result);
+        }
 
         foreach (var row in response.Data?.Listings ?? [])
         {

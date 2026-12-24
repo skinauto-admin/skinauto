@@ -70,6 +70,11 @@ internal sealed class PriceHistoryPoint
 
 internal sealed class ListingsPage
 {
+    // 1 is OK. Absent on older replies. Measured 2026-12-24: a throttled query answers 10 (busy) with no rows, which must not
+    // read as "nobody is selling".
+    [JsonPropertyName("eResult")]
+    public int? Result { get; set; }
+
     [JsonPropertyName("total_count")]
     public int TotalCount { get; set; }
 
