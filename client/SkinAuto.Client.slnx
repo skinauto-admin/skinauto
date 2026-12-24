@@ -1,0 +1,31 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Release" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path="../.editorconfig" />
+    <File Path="../Directory.Build.props" />
+    <File Path="../Directory.Packages.props" />
+    <File Path="src/Directory.Build.props" />
+  </Folder>
+  <Folder Name="/Solution Items/logos/">
+    <File Path="src/SkinAuto.Client.Frontend/src/assets/icon.png" />
+    <File Path="src/SkinAuto.Client.Shell/icon.icns" />
+    <File Path="src/SkinAuto.Client.Shell/icon.ico" />
+    <File Path="src/SkinAuto.Client.Shell/icon.png" />
+    <File Path="src/SkinAuto.Client.Shell/splash.png" />
+    <File Path="src/SkinAuto.Client.Shell/splash.svg" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/SkinAuto.Client.Application/SkinAuto.Client.Application.csproj" />
+    <Project Path="src/SkinAuto.Client.Domain/SkinAuto.Client.Domain.csproj" />
+    <Project Path="src/SkinAuto.Client.Infrastructure/SkinAuto.Client.Infrastructure.csproj" />
+    <Project Path="src/SkinAuto.Client.Shell/SkinAuto.Client.Shell.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SkinAuto.Client.Application.Tests/SkinAuto.Client.Application.Tests.csproj" />
+    <Project Path="tests/SkinAuto.Client.Integration.Tests/SkinAuto.Client.Integration.Tests.csproj" />
+    <Project Path="tests/SkinAuto.Client.Smoke.Tests/SkinAuto.Client.Smoke.Tests.csproj" />
+  </Folder>
+</Solution>

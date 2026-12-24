@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+
+/* The window can shrink to 560px tall; there the page chrome tightens so a list keeps room to show rows. Kept well under
+   a maximised 1366x768 or 1280x720 window (~650-700px), which has room for everything. */
+@custom-variant short (@media (max-height: 620px));
+
+@theme {
+  --color-canvas: #f3f6f1;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8faf6;
+  --color-border: #e4eadf;
+  --color-border-strong: #d3dcc9;
+  --color-ink: #17231b;
+  --color-ink-soft: #3d4a41;
+  --color-muted: #6b7a6e;
+  --color-primary: #1e7a50;
+  --color-primary-hover: #17603f;
+  --color-primary-soft: #e4f3ea;
+  --color-ring: #34c77b;
+  --color-warning: #b7791f;
+  --color-warning-soft: #f8f0e0;
+  --color-danger: #c0392b;
+  --color-danger-soft: #f9e9e7;
+  --color-accent: #7a5cc0;
+  --color-accent-soft: #efe9f7;
+
+  --radius-control: 10px;
+  --radius-card: 16px;
+
+  --shadow-card: 0 1px 2px rgba(23, 35, 27, 0.05), 0 1px 3px rgba(23, 35, 27, 0.05);
+  --shadow-soft: 0 1px 2px rgba(23, 35, 27, 0.04), 0 12px 28px -14px rgba(30, 122, 80, 0.28);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink-soft);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Thin, theme-matched scrollbars so the light UI stays calm. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--color-border-strong);
+    border-radius: 9999px;
+    border: 3px solid var(--color-canvas);
+  }
+}
+
+@keyframes dialog-error-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

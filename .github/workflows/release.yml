@@ -1,0 +1,73 @@
+name: release
+
+# Push a tag like v1.2.3 and this builds the Windows installer from that commit, checks it installs and runs, and
+# publishes it as a GitHub Release. Installed apps find the release through Velopack's GitHub source and offer it.
+on:
+  push:
+    tags: ['v*.*.*']
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # A tag can point at any commit; only what has landed on main is released.
+      - name: Tag is on main
+        shell: bash
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::$GITHUB_REF_NAME is not on main"; exit 1; }
+
+      - name: Version from tag
+        shell: bash
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      # Release builds embed the SPA (EmbedFrontend=true → npm ci + npm run build), so Node must be present.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: client/src/SkinAuto.Client.Frontend/package-lock.json
+
+      - name: Install vpk
+        shell: bash
+        run: dotnet tool install -g vpk
+
+      # The previous release, so vpk can build a delta package; there is none before the first release.
+      - name: Download previous release
+        shell: bash
+        run: vpk download github --repoUrl "${{ github.server_url }}/${{ github.repository }}" --channel win -o client/artifacts/releases || true
+
+      - name: Build installer
+        shell: bash
+        run: bash client/publish.sh --version "$VERSION"
+
+      - name: Install, run, uninstall
+        shell: pwsh
+        run: ./client/installer-smoke.ps1 -Version $env:VERSION -LogDir "$env:RUNNER_TEMP/installer-smoke"
+
+      - name: Publish GitHub Release
+        shell: bash
+        run: >
+          vpk upload github --repoUrl "${{ github.server_url }}/${{ github.repository }}" --token "${{ secrets.GITHUB_TOKEN }}"
+          --channel win -o client/artifacts/releases --publish --tag "$GITHUB_REF_NAME" --releaseName "SkinAuto $VERSION"
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: installer-smoke
+          path: ${{ runner.temp }}/installer-smoke
+          if-no-files-found: ignore

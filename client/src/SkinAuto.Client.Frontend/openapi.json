@@ -1,0 +1,3384 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "SkinAuto local API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/bot/status": {
+      "get": {
+        "tags": [
+          "Bot"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotStatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bot/purchases": {
+      "get": {
+        "tags": [
+          "Bot"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PurchaseLogResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bot/dry-run": {
+      "post": {
+        "tags": [
+          "Bot"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetDryRunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotStatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bot/buying/start": {
+      "post": {
+        "tags": [
+          "Bot"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotStatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bot/selling/start": {
+      "post": {
+        "tags": [
+          "Bot"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotStatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bot/buying/stop": {
+      "post": {
+        "tags": [
+          "Bot"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotStatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bot/selling/stop": {
+      "post": {
+        "tags": [
+          "Bot"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotStatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/buying": {
+      "post": {
+        "tags": [
+          "Buying"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddBuyItemRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuyItemResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Buying"
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Buying"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BuyItemResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/buying/export": {
+      "get": {
+        "tags": [
+          "Buying"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/buying/market": {
+      "get": {
+        "tags": [
+          "Buying"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/MarketQuoteResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/buying/item-info": {
+      "get": {
+        "tags": [
+          "Buying"
+        ],
+        "parameters": [
+          {
+            "name": "operator",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hashName",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ref",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemInfoResponse"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/buying/import": {
+      "post": {
+        "tags": [
+          "Buying"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportListResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/open-external": {
+      "post": {
+        "tags": [
+          "Buying"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenExternalRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/buying/{id}": {
+      "delete": {
+        "tags": [
+          "Buying"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Buying"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateBuyItemRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuyItemResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/backup/export": {
+      "post": {
+        "tags": [
+          "Backup"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceBackupExportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/backup/import": {
+      "post": {
+        "tags": [
+          "Backup"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceBackupImportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SteamStatusResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/help/open/{target}": {
+      "post": {
+        "tags": [
+          "Help"
+        ],
+        "parameters": [
+          {
+            "name": "target",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/api/operators": {
+      "get": {
+        "tags": [
+          "Operators"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OperatorResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/operators/resolve": {
+      "get": {
+        "tags": [
+          "Operators"
+        ],
+        "parameters": [
+          {
+            "name": "link",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResolvedItemResponse"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/profiles": {
+      "post": {
+        "tags": [
+          "Profiles"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileNameRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Profiles"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProfileResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/profiles/{id}": {
+      "delete": {
+        "tags": [
+          "Profiles"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Profiles"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileNameRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/profiles/{id}/buying/start": {
+      "post": {
+        "tags": [
+          "Profiles"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotStatusResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/profiles/{id}/buying/stop": {
+      "post": {
+        "tags": [
+          "Profiles"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotStatusResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/profiles/{id}/selling/start": {
+      "post": {
+        "tags": [
+          "Profiles"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotStatusResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/profiles/{id}/selling/stop": {
+      "post": {
+        "tags": [
+          "Profiles"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotStatusResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/profiles/{id}/view": {
+      "post": {
+        "tags": [
+          "Profiles"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/selling": {
+      "post": {
+        "tags": [
+          "Selling"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddSellItemRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SellItemResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Selling"
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Selling"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SellItemResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/selling/export": {
+      "get": {
+        "tags": [
+          "Selling"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/selling/inventory": {
+      "get": {
+        "tags": [
+          "Selling"
+        ],
+        "parameters": [
+          {
+            "name": "operator",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "refresh",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "force",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InventoryGroupResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/selling/market": {
+      "get": {
+        "tags": [
+          "Selling"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/SellQuoteResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/selling/import": {
+      "post": {
+        "tags": [
+          "Selling"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportListResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/selling/{id}": {
+      "delete": {
+        "tags": [
+          "Selling"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Selling"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSellItemRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SellItemResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/steam/confirmations/pending": {
+      "get": {
+        "tags": [
+          "Sending"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PendingConfirmationResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trade-log": {
+      "get": {
+        "tags": [
+          "Sending"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TradeLogResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/steam/confirmations/{id}/{action}": {
+      "post": {
+        "tags": [
+          "Sending"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "action",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfirmationResolveResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/local-data/clear": {
+      "post": {
+        "tags": [
+          "Settings"
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/settings/onboarding/dismiss": {
+      "post": {
+        "tags": [
+          "Settings"
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/settings": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Settings"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSettingsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/steam/backups/ack": {
+      "post": {
+        "tags": [
+          "Steam"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SteamStatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/steam/authenticator/add": {
+      "post": {
+        "tags": [
+          "Steam"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivationRequirementResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/steam/login/credentials": {
+      "post": {
+        "tags": [
+          "Steam"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CredentialsLoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CredentialChallengeResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/steam/login/qr": {
+      "post": {
+        "tags": [
+          "Steam"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QrChallengeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/steam/authenticator/finalize": {
+      "post": {
+        "tags": [
+          "Steam"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FinalizeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinalizeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/steam/login-code": {
+      "get": {
+        "tags": [
+          "Steam"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginCodeResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/steam/status": {
+      "get": {
+        "tags": [
+          "Steam"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SteamStatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/steam/authenticator/import": {
+      "post": {
+        "tags": [
+          "Steam"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportMaFileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SteamStatusResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/steam/login/poll": {
+      "get": {
+        "tags": [
+          "Steam"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginPollResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/steam/revocation-code": {
+      "get": {
+        "tags": [
+          "Steam"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevocationCodeResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/steam/login/guard-code": {
+      "post": {
+        "tags": [
+          "Steam"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuardCodeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/steam/unlink": {
+      "post": {
+        "tags": [
+          "Steam"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SteamStatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/update/apply": {
+      "post": {
+        "tags": [
+          "Update"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/update": {
+      "get": {
+        "tags": [
+          "Update"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/operators/steam": {
+      "get": {
+        "tags": [
+          "Operators"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SteamOperatorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Operators"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SteamSettingsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SteamOperatorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/operators/steam/consent": {
+      "put": {
+        "tags": [
+          "Operators"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SteamOperatorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/operators/tm": {
+      "get": {
+        "tags": [
+          "Operators"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperatorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Operators"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TmSettingsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperatorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/operators/tm/credentials": {
+      "put": {
+        "tags": [
+          "Operators"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TmCredentialsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperatorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ActivationRequirementResponse": {
+        "required": [
+          "channel",
+          "phoneHint"
+        ],
+        "type": "object",
+        "properties": {
+          "channel": {
+            "enum": [
+              "email",
+              "sms"
+            ],
+            "type": "string"
+          },
+          "phoneHint": {
+            "type": "string"
+          }
+        }
+      },
+      "AddBuyItemRequest": {
+        "required": [
+          "link",
+          "basePrice",
+          "maxPrice",
+          "capped",
+          "undercut",
+          "priceStep",
+          "quantity",
+          "snipeEnabled"
+        ],
+        "type": "object",
+        "properties": {
+          "link": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "basePrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "capped": {
+            "type": "boolean"
+          },
+          "undercut": {
+            "type": "boolean"
+          },
+          "priceStep": {
+            "type": "number",
+            "format": "double"
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "snipeEnabled": {
+            "type": "boolean"
+          },
+          "snipePrice": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "AddSellItemRequest": {
+        "required": [
+          "operator",
+          "marketHashName",
+          "basePrice",
+          "minPrice",
+          "capped",
+          "undercut",
+          "priceStep",
+          "quantity"
+        ],
+        "type": "object",
+        "properties": {
+          "operator": {
+            "enum": [
+              "steam",
+              "tm"
+            ],
+            "type": "string"
+          },
+          "ref": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "marketHashName": {
+            "type": "string"
+          },
+          "phase": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "basePrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "minPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "capped": {
+            "type": "boolean"
+          },
+          "undercut": {
+            "type": "boolean"
+          },
+          "priceStep": {
+            "type": "number",
+            "format": "double"
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "BotStatusResponse": {
+        "required": [
+          "buying",
+          "selling",
+          "lastEventAt",
+          "today",
+          "canToggleDryRun",
+          "dryRun"
+        ],
+        "type": "object",
+        "properties": {
+          "buying": {
+            "type": "boolean"
+          },
+          "selling": {
+            "type": "boolean"
+          },
+          "lastEventAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "today": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VenueTotalResponse"
+            }
+          },
+          "canToggleDryRun": {
+            "type": "boolean"
+          },
+          "dryRun": {
+            "type": "boolean"
+          }
+        }
+      },
+      "BuyItemResponse": {
+        "required": [
+          "id",
+          "operator",
+          "ref",
+          "group",
+          "imageUrl",
+          "marketUrl",
+          "name",
+          "marketHashName",
+          "phase",
+          "marketLink",
+          "currency",
+          "currencyMismatch",
+          "basePrice",
+          "maxPrice",
+          "capped",
+          "undercut",
+          "priceStep",
+          "quantity",
+          "snipeEnabled",
+          "snipePrice",
+          "enabled",
+          "active",
+          "suppressed"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operator": {
+            "enum": [
+              "steam",
+              "tm"
+            ],
+            "type": "string"
+          },
+          "ref": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "group": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "imageUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "marketUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "marketHashName": {
+            "type": "string"
+          },
+          "phase": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "marketLink": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "currency": {
+            "type": "string"
+          },
+          "currencyMismatch": {
+            "type": "boolean"
+          },
+          "basePrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "capped": {
+            "type": "boolean"
+          },
+          "undercut": {
+            "type": "boolean"
+          },
+          "priceStep": {
+            "type": "number",
+            "format": "double"
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "snipeEnabled": {
+            "type": "boolean"
+          },
+          "snipePrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "suppressed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ConfirmationResolveResponse": {
+        "required": [
+          "accepted"
+        ],
+        "type": "object",
+        "properties": {
+          "accepted": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CredentialChallengeResponse": {
+        "required": [
+          "guards"
+        ],
+        "type": "object",
+        "properties": {
+          "guards": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        }
+      },
+      "CredentialsLoginRequest": {
+        "required": [
+          "account",
+          "password"
+        ],
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "DeviceBackupExportRequest": {
+        "required": [
+          "passphrase"
+        ],
+        "type": "object",
+        "properties": {
+          "passphrase": {
+            "type": "string"
+          }
+        }
+      },
+      "DeviceBackupImportRequest": {
+        "required": [
+          "passphrase",
+          "backup"
+        ],
+        "type": "object",
+        "properties": {
+          "passphrase": {
+            "type": "string"
+          },
+          "backup": {
+            "type": "string"
+          }
+        }
+      },
+      "FinalizeRequest": {
+        "required": [
+          "activationCode"
+        ],
+        "type": "object",
+        "properties": {
+          "activationCode": {
+            "type": "string"
+          }
+        }
+      },
+      "FinalizeResponse": {
+        "required": [
+          "finalized"
+        ],
+        "type": "object",
+        "properties": {
+          "finalized": {
+            "type": "boolean"
+          }
+        }
+      },
+      "GuardCodeRequest": {
+        "required": [
+          "channel",
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "ImportListResponse": {
+        "required": [
+          "count"
+        ],
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ImportMaFileRequest": {
+        "required": [
+          "maFile",
+          "manifest",
+          "passphrase",
+          "fileName"
+        ],
+        "type": "object",
+        "properties": {
+          "maFile": {
+            "type": "string"
+          },
+          "manifest": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "passphrase": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "fileName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "InventoryGroupResponse": {
+        "required": [
+          "operator",
+          "ref",
+          "group",
+          "marketHashName",
+          "count",
+          "locked",
+          "imageUrl",
+          "marketUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "operator": {
+            "enum": [
+              "steam",
+              "tm"
+            ],
+            "type": "string"
+          },
+          "ref": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "group": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "marketHashName": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "locked": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "imageUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "marketUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ItemInfoResponse": {
+        "required": [
+          "min",
+          "max",
+          "average",
+          "sales"
+        ],
+        "type": "object",
+        "properties": {
+          "min": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "max": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "average": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "sales": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ItemSaleResponse"
+            }
+          }
+        }
+      },
+      "ItemSaleResponse": {
+        "required": [
+          "at",
+          "price"
+        ],
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "LoginCodeResponse": {
+        "required": [
+          "code",
+          "secondsRemaining"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "secondsRemaining": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "LoginPollResponse": {
+        "required": [
+          "completed",
+          "newChallengeUrl",
+          "expired",
+          "refused"
+        ],
+        "type": "object",
+        "properties": {
+          "completed": {
+            "type": "boolean"
+          },
+          "newChallengeUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "expired": {
+            "type": "boolean"
+          },
+          "refused": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "MarketQuoteResponse": {
+        "required": [
+          "price",
+          "bid",
+          "myBid",
+          "position"
+        ],
+        "type": "object",
+        "properties": {
+          "price": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "bid": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "myBid": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "position": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "OpenExternalRequest": {
+        "required": [
+          "url"
+        ],
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        }
+      },
+      "OperatorProblemResponse": {
+        "required": [
+          "messageKey",
+          "message",
+          "deepLink",
+          "detail"
+        ],
+        "type": "object",
+        "properties": {
+          "messageKey": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "deepLink": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "OperatorResponse": {
+        "required": [
+          "id",
+          "status",
+          "enabled",
+          "pollIntervalSeconds",
+          "effectiveIntervalSeconds",
+          "watchedItems",
+          "waitingForLock",
+          "liveFeedEnabled",
+          "supportsLiveFeed",
+          "activity",
+          "currency",
+          "balance",
+          "minPrice",
+          "priceTick",
+          "problems"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "enum": [
+              "steam",
+              "tm"
+            ],
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "not_set_up",
+              "needs_attention",
+              "paused",
+              "ready",
+              "checking"
+            ],
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "pollIntervalSeconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "effectiveIntervalSeconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "watchedItems": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "waitingForLock": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "liveFeedEnabled": {
+            "type": "boolean"
+          },
+          "supportsLiveFeed": {
+            "type": "boolean"
+          },
+          "activity": {
+            "enum": [
+              "idle",
+              "starting",
+              "working",
+              "failing"
+            ],
+            "type": "string"
+          },
+          "currency": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "balance": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "minPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "priceTick": {
+            "type": "number",
+            "format": "double"
+          },
+          "problems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OperatorProblemResponse"
+            }
+          }
+        }
+      },
+      "PendingConfirmationResponse": {
+        "required": [
+          "tradeOfferId",
+          "headline",
+          "summary",
+          "icon",
+          "createdAt"
+        ],
+        "type": "object",
+        "properties": {
+          "tradeOfferId": {
+            "type": "string"
+          },
+          "headline": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "icon": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "createdAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "ProfileNameRequest": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "ProfileResponse": {
+        "required": [
+          "id",
+          "name",
+          "viewed",
+          "createdAt",
+          "buying",
+          "selling"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "viewed": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "buying": {
+            "type": "boolean"
+          },
+          "selling": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PurchaseLogResponse": {
+        "required": [
+          "id",
+          "operator",
+          "group",
+          "imageUrl",
+          "marketHashName",
+          "price",
+          "currency",
+          "count",
+          "status",
+          "stage",
+          "timestamp"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operator": {
+            "enum": [
+              "steam",
+              "tm"
+            ],
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "group": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "imageUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "marketHashName": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "currency": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "count": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "status": {
+            "type": "string"
+          },
+          "stage": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "QrChallengeResponse": {
+        "required": [
+          "challengeUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "challengeUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "ResolvedItemResponse": {
+        "required": [
+          "operator",
+          "status",
+          "marketHashName",
+          "variant",
+          "operatorRef",
+          "group",
+          "imageUrl",
+          "marketUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "operator": {
+            "enum": [
+              "steam",
+              "tm"
+            ],
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "not_set_up",
+              "needs_attention",
+              "paused",
+              "ready",
+              "checking"
+            ],
+            "type": "string"
+          },
+          "marketHashName": {
+            "type": "string"
+          },
+          "variant": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "operatorRef": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "group": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "imageUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "marketUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "RevocationCodeResponse": {
+        "required": [
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "SellItemResponse": {
+        "required": [
+          "id",
+          "operator",
+          "ref",
+          "group",
+          "imageUrl",
+          "marketUrl",
+          "name",
+          "marketHashName",
+          "phase",
+          "marketLink",
+          "currency",
+          "currencyMismatch",
+          "basePrice",
+          "minPrice",
+          "capped",
+          "undercut",
+          "priceStep",
+          "quantity",
+          "enabled",
+          "active"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operator": {
+            "enum": [
+              "steam",
+              "tm"
+            ],
+            "type": "string"
+          },
+          "ref": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "group": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "imageUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "marketUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "marketHashName": {
+            "type": "string"
+          },
+          "phase": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "marketLink": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "currency": {
+            "type": "string"
+          },
+          "currencyMismatch": {
+            "type": "boolean"
+          },
+          "basePrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "minPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "capped": {
+            "type": "boolean"
+          },
+          "undercut": {
+            "type": "boolean"
+          },
+          "priceStep": {
+            "type": "number",
+            "format": "double"
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "active": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SellQuoteResponse": {
+        "required": [
+          "lowestAsk",
+          "myAsk",
+          "position",
+          "positionEnd",
+          "owned",
+          "locked",
+          "itemId",
+          "marketUrl",
+          "bestBid"
+        ],
+        "type": "object",
+        "properties": {
+          "lowestAsk": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "myAsk": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "position": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "positionEnd": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "owned": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "locked": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "itemId": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int64"
+          },
+          "marketUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "bestBid": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "SetDryRunRequest": {
+        "required": [
+          "enabled"
+        ],
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SettingsResponse": {
+        "required": [
+          "language",
+          "verboseActivity",
+          "notificationsEnabled",
+          "activityCollapsed",
+          "keepRunningOnClose",
+          "traySupported",
+          "steamConnected",
+          "onboardingDismissed"
+        ],
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string"
+          },
+          "verboseActivity": {
+            "type": "boolean"
+          },
+          "notificationsEnabled": {
+            "type": "boolean"
+          },
+          "activityCollapsed": {
+            "type": "boolean"
+          },
+          "keepRunningOnClose": {
+            "type": "boolean"
+          },
+          "traySupported": {
+            "type": "boolean"
+          },
+          "steamConnected": {
+            "type": "boolean"
+          },
+          "onboardingDismissed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SteamOperatorResponse": {
+        "required": [
+          "operator",
+          "termsAcceptedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "operator": {
+            "$ref": "#/components/schemas/OperatorResponse"
+          },
+          "termsAcceptedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "SteamSettingsRequest": {
+        "required": [
+          "pollIntervalSeconds"
+        ],
+        "type": "object",
+        "properties": {
+          "pollIntervalSeconds": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "SteamStatusResponse": {
+        "required": [
+          "connected",
+          "linked",
+          "steamId",
+          "profileName",
+          "avatarUrl",
+          "backupsAcknowledged"
+        ],
+        "type": "object",
+        "properties": {
+          "connected": {
+            "type": "boolean"
+          },
+          "linked": {
+            "type": "boolean"
+          },
+          "steamId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "profileName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "avatarUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "backupsAcknowledged": {
+            "type": "boolean"
+          }
+        }
+      },
+      "TmCredentialsRequest": {
+        "required": [
+          "apiKey"
+        ],
+        "type": "object",
+        "properties": {
+          "apiKey": {
+            "type": "string"
+          }
+        }
+      },
+      "TmSettingsRequest": {
+        "required": [
+          "pollIntervalSeconds",
+          "liveFeedEnabled",
+          "enabled"
+        ],
+        "type": "object",
+        "properties": {
+          "pollIntervalSeconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "liveFeedEnabled": {
+            "type": "boolean"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "TradeLogResponse": {
+        "required": [
+          "tradeOfferId",
+          "kind",
+          "headline",
+          "summary",
+          "icon",
+          "partner",
+          "direction",
+          "operator",
+          "status",
+          "resolution",
+          "updatedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "tradeOfferId": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "trade",
+              "market",
+              "other"
+            ],
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "headline": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "summary": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "icon": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "partner": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "direction": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "operator": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "resolution": {
+            "enum": [
+              "auto",
+              "manual"
+            ],
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "UpdateBuyItemRequest": {
+        "required": [
+          "name",
+          "basePrice",
+          "maxPrice",
+          "capped",
+          "undercut",
+          "priceStep",
+          "quantity",
+          "snipeEnabled",
+          "enabled"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "basePrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "capped": {
+            "type": "boolean"
+          },
+          "undercut": {
+            "type": "boolean"
+          },
+          "priceStep": {
+            "type": "number",
+            "format": "double"
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "snipeEnabled": {
+            "type": "boolean"
+          },
+          "snipePrice": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "UpdateResponse": {
+        "required": [
+          "current",
+          "version",
+          "notes"
+        ],
+        "type": "object",
+        "properties": {
+          "current": {
+            "type": "string"
+          },
+          "version": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "notes": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "UpdateSellItemRequest": {
+        "required": [
+          "name",
+          "basePrice",
+          "minPrice",
+          "capped",
+          "undercut",
+          "priceStep",
+          "quantity",
+          "enabled"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "basePrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "minPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "capped": {
+            "type": "boolean"
+          },
+          "undercut": {
+            "type": "boolean"
+          },
+          "priceStep": {
+            "type": "number",
+            "format": "double"
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "UpdateSettingsRequest": {
+        "required": [
+          "language",
+          "verboseActivity",
+          "notificationsEnabled",
+          "activityCollapsed",
+          "keepRunningOnClose"
+        ],
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string"
+          },
+          "verboseActivity": {
+            "type": "boolean"
+          },
+          "notificationsEnabled": {
+            "type": "boolean"
+          },
+          "activityCollapsed": {
+            "type": "boolean"
+          },
+          "keepRunningOnClose": {
+            "type": "boolean"
+          }
+        }
+      },
+      "VenueTotalResponse": {
+        "required": [
+          "operator",
+          "currency",
+          "purchases",
+          "spent",
+          "sales",
+          "earned"
+        ],
+        "type": "object",
+        "properties": {
+          "operator": {
+            "enum": [
+              "steam",
+              "tm"
+            ],
+            "type": "string"
+          },
+          "currency": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "purchases": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "spent": {
+            "type": "number",
+            "format": "double"
+          },
+          "sales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "earned": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Bot"
+    },
+    {
+      "name": "Buying"
+    },
+    {
+      "name": "Backup"
+    },
+    {
+      "name": "Help"
+    },
+    {
+      "name": "Operators"
+    },
+    {
+      "name": "Profiles"
+    },
+    {
+      "name": "Selling"
+    },
+    {
+      "name": "Sending"
+    },
+    {
+      "name": "Settings"
+    },
+    {
+      "name": "Steam"
+    },
+    {
+      "name": "Update"
+    }
+  ]
+}

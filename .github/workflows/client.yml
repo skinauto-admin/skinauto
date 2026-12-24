@@ -1,0 +1,109 @@
+name: client
+
+# Client pipeline. Two parallel jobs:
+#   frontend  - Node/vitest (lint, coverage gate, production bundle)
+#   dotnet    - build + unit + integration tests in one job (net10.0 on Linux)
+#
+# Runs on Linux: the projects target net10.0 off-Windows (net10.0-windows only when built ON
+# Windows), and the Windows-only adapters (WebView2, WinForms) are #if WINDOWS / IsWindowsBuild
+# gated and excluded from coverage. The shipped Windows binary is validated at release packaging.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - "client/**"
+      - "Directory.Build.props"
+      - "Directory.Packages.props"
+      - "global.json"
+      - ".config/dotnet-tools.json"
+      - ".github/workflows/client.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SOLUTION: client/SkinAuto.Client.slnx
+  # Debug avoids the Release-only SPA embed target (npm ci + npm run build), keeping the .NET
+  # build decoupled from Node; the frontend is validated in the `frontend` job instead.
+  CONFIG: Debug
+  FRONTEND_DIR: client/src/SkinAuto.Client.Frontend
+
+jobs:
+  frontend:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: client/src/SkinAuto.Client.Frontend
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: client/src/SkinAuto.Client.Frontend/package-lock.json
+
+      - name: Install deps
+        run: npm ci
+
+      # openapi.json is kept current by FrontendApiSpecTests on the dotnet job; this keeps the hooks current with it.
+      - name: Generated API client is up to date
+        run: npm run gen:api && git status --porcelain -- src/api/generated && test -z "$(git status --porcelain -- src/api/generated)"
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Format
+        run: npm run format:check
+
+      # rsbuild transpiles with SWC and never type-checks, so without this a type error ships (a missing
+      # required field in a settings PUT did exactly that).
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test + coverage gate
+        run: npm run test:coverage
+
+      - name: Build bundle
+        run: npm run build
+
+  dotnet:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Cache NuGet
+        uses: actions/cache@v6
+        with:
+          path: ~/.nuget/packages
+          key: nuget-client-${{ runner.os }}-${{ hashFiles('**/Directory.Packages.props', 'client/**/*.csproj') }}
+          restore-keys: nuget-client-${{ runner.os }}-
+
+      - name: Restore
+        run: dotnet restore $SOLUTION
+
+      - name: Build
+        run: dotnet build $SOLUTION -c $CONFIG --no-restore
+
+      - name: Format
+        run: dotnet format $SOLUTION --verify-no-changes --no-restore
+
+      - name: Test
+        run: >
+          dotnet test $SOLUTION -c $CONFIG --no-build --no-restore
+          --logger "trx;LogFileName=client.trx" --results-directory TestResults
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: client-test-results
+          path: TestResults/**/*.trx
+          retention-days: 7

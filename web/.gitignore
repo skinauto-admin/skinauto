@@ -1,0 +1,11 @@
+# build output
+dist/
+# astro content/types cache
+.astro/
+# dependencies
+node_modules/
+# local env
+.env
+.env.local
+# test coverage
+coverage/

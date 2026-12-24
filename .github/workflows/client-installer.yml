@@ -1,0 +1,54 @@
+name: client-installer
+
+# Builds the Windows installer exactly as a release does (publish.sh: ReadyToRun, embedded SPA, vpk pack), installs it
+# silently, runs the installed app headless and probes its local API, then uninstalls - see client/installer-smoke.ps1.
+# The `client` pipeline tests code from bin on Linux; only this catches what breaks in the shipped artifact: a missing
+# file in the pack, a broken install or uninstall. Nothing is uploaded or released.
+
+# Manual: a Windows R2R build is too slow to run on every change. Dispatch it on a branch that touches packaging or
+# startup; release.yml runs the same check before every release anyway.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      VERSION: 0.0.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      # Release builds embed the SPA (EmbedFrontend=true → npm ci + npm run build), so Node must be present.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: client/src/SkinAuto.Client.Frontend/package-lock.json
+
+      - name: Build installer
+        shell: bash
+        run: bash client/publish.sh --version "$VERSION"
+
+      - name: Install, run, uninstall
+        shell: pwsh
+        run: ./client/installer-smoke.ps1 -Version $env:VERSION -LogDir "$env:RUNNER_TEMP/installer-smoke"
+
+      # The setup/uninstall logs and the app's own log are the only record of why a step failed.
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: installer-smoke
+          path: ${{ runner.temp }}/installer-smoke
+          if-no-files-found: ignore

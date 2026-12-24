@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "SkinAuto.Client.Shell": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

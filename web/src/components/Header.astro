@@ -1,0 +1,24 @@
+---
+import Container from './Container.astro';
+import Brandmark from './Brandmark.astro';
+import Button from './Button.astro';
+import { siteName, nav, repoUrl, releasesUrl, withBase } from '../config';
+---
+
+<header class="sticky top-0 z-20 border-b border-border bg-surface/80 backdrop-blur-sm">
+  <Container class="flex h-16 items-center justify-between">
+    <div class="flex items-center gap-4 sm:gap-7">
+      <a href={withBase('/')} class="flex items-center gap-2.5 font-semibold text-ink">
+        <Brandmark class="h-8 w-8" />
+        <span>{siteName}</span>
+      </a>
+      <nav class="flex items-center gap-4 sm:gap-5">
+        {nav.map((link) => (
+          <a href={withBase(link.href)} class="text-sm text-muted transition-colors hover:text-ink">{link.label}</a>
+        ))}
+        <a href={repoUrl} class="text-sm text-muted transition-colors hover:text-ink">GitHub</a>
+      </nav>
+    </div>
+    <Button href={releasesUrl}>Download</Button>
+  </Container>
+</header>

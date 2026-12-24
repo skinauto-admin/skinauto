@@ -1,0 +1,53 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <OutputType Condition="'$(Configuration)' == 'Release'">WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <GenerateEmbeddedFilesManifest>true</GenerateEmbeddedFilesManifest>
+    <FrontendDir>$(MSBuildProjectDirectory)\..\SkinAuto.Client.Frontend</FrontendDir>
+    <!-- Embed the built SPA into the assembly for Release/publish; Debug serves the physical dist for fast dev. -->
+    <EmbedFrontend Condition="'$(EmbedFrontend)' == '' And '$(Configuration)' == 'Release'">true</EmbedFrontend>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+    <AssemblyTitle>SkinAuto</AssemblyTitle>
+    <Product>SkinAuto</Product>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <!-- Desktop control-plane app, not a high-RPS server: the Web SDK's default Server GC spins up
+         one heap per core and bloats the working set. Workstation GC fits a local single-user shell. -->
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Photino.NET" />
+    <PackageReference Include="Microsoft.Extensions.FileProviders.Embedded" />
+    <PackageReference Include="NReco.Logging.File" />
+    <PackageReference Include="Velopack" />
+    <!-- Debug only: the spec feeds the frontend codegen and is never served by a shipped build. -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Condition="'$(Configuration)' != 'Release'" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SkinAuto.Client.Infrastructure\SkinAuto.Client.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+	<Content Include="icon.ico" CopyToOutputDirectory="PreserveNewest" />
+	<Content Include="icon-running.ico" CopyToOutputDirectory="PreserveNewest" />
+	<Content Include="icon.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="BuildAndEmbedFrontend" Condition="'$(EmbedFrontend)' == 'true'" BeforeTargets="PrepareForBuild">
+    <Message Importance="high" Text="Building frontend SPA for embedding..." />
+    <Exec Command="npm ci" WorkingDirectory="$(FrontendDir)" Condition="!Exists('$(FrontendDir)\node_modules')" />
+    <Exec Command="npm run build" WorkingDirectory="$(FrontendDir)" />
+    <ItemGroup>
+      <_FrontendDist Include="$(FrontendDir)\dist\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_FrontendDist)" DestinationFiles="@(_FrontendDist->'$(MSBuildProjectDirectory)\EmbeddedSpa\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <EmbeddedResource Include="$(MSBuildProjectDirectory)\EmbeddedSpa\**\*" />
+    </ItemGroup>
+  </Target>
+
+</Project>

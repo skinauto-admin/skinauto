@@ -1,0 +1,13 @@
+# Lock files
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Generated or build output
+src/api/generated/
+openapi.json
+dist/
+coverage/
+test-results/
+playwright-report/
+e2e/screens/

@@ -1,0 +1,10 @@
+---
+import { withBase } from '../config';
+
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<img src={withBase('/favicon.png')} alt="SkinAuto logo" aria-hidden="true" class={`shrink-0 rounded-control object-contain ${className}`} />

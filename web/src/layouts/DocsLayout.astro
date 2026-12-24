@@ -1,0 +1,46 @@
+---
+import Base from './Base.astro';
+import Container from '../components/Container.astro';
+import { withBase } from '../config';
+
+interface DocLink {
+  slug: string;
+  title: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  items: DocLink[];
+  current: string;
+}
+
+const { title, description, items, current } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <Container class="grid gap-10 py-10 md:grid-cols-[220px_1fr]">
+    <aside class="md:sticky md:top-24 md:self-start">
+      <p class="px-3 text-xs font-semibold uppercase tracking-wide text-muted">Documentation</p>
+      <nav class="mt-2 flex flex-col gap-0.5">
+        {items.map((item) => (
+          <a
+            href={withBase(`/docs/${item.slug}/`)}
+            aria-current={item.slug === current ? 'page' : undefined}
+            class:list={[
+              'rounded-control px-3 py-1.5 text-sm transition-colors',
+              item.slug === current
+                ? 'bg-primary-soft font-medium text-primary'
+                : 'text-ink-soft hover:bg-surface-muted',
+            ]}
+          >
+            {item.title}
+          </a>
+        ))}
+      </nav>
+    </aside>
+    <article class="prose-doc min-w-0">
+      <slot />
+    </article>
+  </Container>
+</Base>

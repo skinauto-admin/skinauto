@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Container from '../components/Container.astro';
+import { faqJsonLd } from '../lib/seo';
+import { issuesUrl, rebaseHtml, withBase } from '../config';
+
+const entries = (await getCollection('faq')).sort((a, b) => a.data.order - b.data.order);
+const items = entries.map((entry) => ({
+  id: entry.id,
+  question: entry.data.question,
+  body: entry.body ?? '',
+  html: rebaseHtml(entry.rendered?.html ?? ''),
+}));
+
+// FAQPage structured data helps search engines surface these answers directly.
+const jsonLd = faqJsonLd(items.map((item) => ({ question: item.question, answer: item.body })));
+---
+
+<Base
+  title="FAQ"
+  description="Answers to common questions about SkinAuto — what it trades, which markets and games, speed, Steam authenticator safety, trade holds and updates."
+  jsonLd={jsonLd}
+>
+  <Container class="py-12">
+    <h1 class="text-3xl font-semibold tracking-tight text-ink">Frequently asked questions</h1>
+    <p class="mt-2 max-w-2xl text-muted">
+      Everything about automated skin trading with SkinAuto. Can't find what you're looking for? Browse the <a href={withBase('/docs/')} class="font-medium text-primary underline underline-offset-2 hover:text-primary-hover">documentation</a> or open an issue on <a href={issuesUrl} class="font-medium text-primary underline underline-offset-2 hover:text-primary-hover">GitHub</a>.
+    </p>
+
+    <div class="mt-8 max-w-3xl divide-y divide-border overflow-hidden rounded-card border border-border bg-surface shadow-card">
+      {items.map((item) => (
+        <details id={item.id} class="group scroll-mt-24">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-sm font-medium text-ink marker:content-['']">
+            {item.question}
+            <span class="text-muted transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <div class="prose-doc px-5 pb-5 text-sm">
+            <Fragment set:html={item.html} />
+          </div>
+        </details>
+      ))}
+    </div>
+  </Container>
+</Base>
+
+<script>
+  // Deep links such as /faq#windows-protected-your-pc land on a closed <details>; open it so the answer shows - on arrival
+  // and on an in-page link, which only changes the hash. A malformed hash is just no match.
+  function linkedId() {
+    try {
+      return decodeURIComponent(location.hash.slice(1));
+    } catch {
+      return '';
+    }
+  }
+
+  function openLinked() {
+    const id = linkedId();
+    const target = id && document.getElementById(id);
+    if (target instanceof HTMLDetailsElement) {
+      target.open = true;
+    }
+  }
+
+  openLinked();
+  window.addEventListener('hashchange', openLinked);
+</script>

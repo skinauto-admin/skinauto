@@ -1,0 +1,9 @@
+---
+import DocsHome from '../components/DocsHome.astro';
+import { softwareJsonLd } from '../lib/seo';
+
+// The site is docs-only, so the root is the docs index rather than a redirect (a static host can't send a real 301).
+const jsonLd = softwareJsonLd('Free Windows desktop app that automates CS2 skin trading on market.csgo.com and the Steam Market.');
+---
+
+<DocsHome jsonLd={jsonLd} />

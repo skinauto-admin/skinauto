@@ -1,0 +1,16 @@
+---
+import Container from './Container.astro';
+import { siteName, repoUrl } from '../config';
+
+// Astro renders at build time, so this is the year of the last deploy, not of the visit.
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-border bg-surface">
+  <Container
+    class="flex flex-col items-center gap-2 py-5 text-center text-xs text-muted sm:flex-row sm:justify-between sm:gap-4 sm:text-left"
+  >
+    <span>© {year} {siteName} · <a href={`${repoUrl}/blob/main/LICENSE`} class="transition-colors hover:text-ink">MIT licensed</a></span>
+    <span>Unofficial, not affiliated with Valve or market.csgo.com. Use at your own risk.</span>
+  </Container>
+</footer>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat code coverage">
+        <Configuration>
+          <Format>cobertura</Format>
+          <!-- Gate the CLIENT solution's own assemblies. Server SDK/Contracts are gated in the server solution. -->
+          <Include>[SkinAuto.Client.Application]*,[SkinAuto.Client.Infrastructure]*,[SkinAuto.Client.Domain]*,[SkinAuto.Client.Shell]*</Include>
+          <!-- NEVER add GeneratedCodeAttribute here: on assemblies with source generators (LoggerMessage/Refit/EF)
+               coverlet's collector drops the WHOLE module from the report. Exclude generated logging by type name
+               (the *Log partials) instead. ExcludeFromCodeCoverage stays for anything we annotate by hand. -->
+          <ExcludeByAttribute>ExcludeFromCodeCoverage</ExcludeByAttribute>
+          <ExcludeByFile>**/Migrations/*.cs,**/obj/**/*.cs</ExcludeByFile>
+          <Exclude>[SkinAuto.Client.Application]*Log,[SkinAuto.Client.Infrastructure]*Log,[*]*.Migrations.*,[*]*DependencyInjection,[SkinAuto.Client.Shell]SkinAuto.Client.Shell.Program,[SkinAuto.Client.Shell]*.ShellRuntimeConfiguration,[SkinAuto.Client.Shell]*.WindowChrome,[SkinAuto.Client.Shell]*.WindowVisibility,[SkinAuto.Client.Shell]*.InstanceActivation,[SkinAuto.Client.Shell]*.TrayHost,[SkinAuto.Client.Infrastructure]*.WindowsTrayIcon,[SkinAuto.Client.Shell]*.SpaConfiguration,[SkinAuto.Client.Shell]*.ClientPaths,[SkinAuto.Client.Shell]*.DatabaseConfiguration,[SkinAuto.Client.Shell]*.LoggingConfiguration,[SkinAuto.Client.Shell]*.CorsConfiguration,[SkinAuto.Client.Shell]*.SharedSecret,[SkinAuto.Client.Infrastructure]*.AutoBidWorker,[SkinAuto.Client.Infrastructure]*.AutoSellWorker,[SkinAuto.Client.Infrastructure]*.ConfirmationPollWorker,[SkinAuto.Client.Infrastructure]*.DeliveryPollWorker,[SkinAuto.Client.Infrastructure]*.ProfilePollWorker,[SkinAuto.Client.Infrastructure]*.NameDictionaryWorker,[SkinAuto.Client.Infrastructure]*.OperatorFeedWorker,[SkinAuto.Client.Infrastructure]*.OperatorPollWorker,[SkinAuto.Client.Infrastructure]*.PurchaseReconcileWorker,[SkinAuto.Client.Infrastructure]*.SessionGuardWorker,[SkinAuto.Client.Infrastructure]*.DeletedProfilePurgeWorker,[SkinAuto.Client.Infrastructure]*.ShutdownHandoff,[SkinAuto.Client.Infrastructure]*.UpdateGuardWorker,[SkinAuto.Client.Infrastructure]*.TmFeed,[SkinAuto.Client.Infrastructure]*.SignalRUiNotifier,[SkinAuto.Client.Infrastructure]*.WebView2SteamLogin,[SkinAuto.Client.Infrastructure]*.MacSteamLogin,[SkinAuto.Client.Infrastructure]*.LinuxSteamLogin,[SkinAuto.Client.Infrastructure]*.NoopSteamLogin,[SkinAuto.Client.Infrastructure]*.VelopackUpdateInstaller,[SkinAuto.Client.Infrastructure]*.ServerVelopackSource,[SkinAuto.Client.Infrastructure]*.SystemBrowser,[SkinAuto.Client.Infrastructure]*.MachineIdentity,[SkinAuto.Client.Infrastructure]*.LocalClientConfigProvider,[SkinAuto.Client.Infrastructure]*.ClientDbContextFactory,[SkinAuto.Client.Infrastructure]*.RealtimeExtensions,[SkinAuto.Client.Infrastructure]*.UpdatesHub,[SkinAuto.Client.Application]*.NullUiNotifier</Exclude>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>

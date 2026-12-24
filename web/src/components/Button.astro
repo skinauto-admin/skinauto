@@ -1,0 +1,34 @@
+---
+type Variant = 'primary' | 'secondary' | 'ghost';
+type Size = 'sm' | 'md';
+
+interface Props {
+  href: string;
+  variant?: Variant;
+  size?: Size;
+  class?: string;
+  external?: boolean;
+}
+
+const base =
+  'inline-flex items-center justify-center gap-2 rounded-control font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-surface';
+
+const sizes: Record<Size, string> = {
+  sm: 'h-9 px-3 text-sm',
+  md: 'h-11 px-4 text-sm',
+};
+
+const variants: Record<Variant, string> = {
+  primary: 'bg-primary text-white shadow-soft hover:bg-primary-hover',
+  secondary: 'border border-border-strong bg-surface text-ink hover:bg-surface-muted',
+  ghost: 'text-ink-soft hover:bg-surface-muted',
+};
+
+const { href, variant = 'primary', size = 'sm', class: className = '', external = false } = Astro.props;
+const rel = external ? 'noreferrer' : undefined;
+const target = external ? '_blank' : undefined;
+---
+
+<a href={href} target={target} rel={rel} class={`${base} ${sizes[size]} ${variants[variant]} ${className}`}>
+  <slot />
+</a>

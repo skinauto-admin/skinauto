@@ -1,0 +1,7 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+*.sh text eol=lf
+
+# .editorconfig pins C# to CRLF and CI runs dotnet format --verify-no-changes on Linux, where text=auto would check out LF.
+*.cs text eol=crlf

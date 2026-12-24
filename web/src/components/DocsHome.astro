@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Container from './Container.astro';
+import { withBase } from '../config';
+
+interface Props {
+  jsonLd?: unknown;
+}
+
+const { jsonLd } = Astro.props;
+const guides = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="Documentation"
+  description="SkinAuto guides: installing, connecting Steam and a market, setting up buying and selling, trade confirmations and updates."
+  jsonLd={jsonLd}
+>
+  <Container class="py-12">
+    <h1 class="text-3xl font-semibold tracking-tight text-ink">Documentation</h1>
+    <p class="mt-2 max-w-2xl text-muted">
+      Everything you need to install, configure, and run SkinAuto, a free desktop trading bot. New here? Start with <a href={withBase('/docs/getting-started/')} class="font-medium text-primary underline underline-offset-2 hover:text-primary-hover">Getting started</a>.
+    </p>
+
+    <div class="mt-10 grid gap-4 sm:grid-cols-2">
+      {guides.map((guide) => (
+        <a
+          href={withBase(`/docs/${guide.id}/`)}
+          class="group rounded-card border border-border bg-surface p-6 shadow-card transition-colors hover:border-border-strong"
+        >
+          <h2 class="text-base font-semibold text-ink group-hover:text-primary">{guide.data.title}</h2>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{guide.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </Container>
+</Base>
